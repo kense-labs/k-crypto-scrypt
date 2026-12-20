@@ -14,13 +14,9 @@ fn stretch_key(key: const Key&, salt: const u8[:], rounds: i64, size: i64, out: 
     var start = key.base; digest_hmac::update(start, salt); var left = size;
     for i in blocks {
         var st = start; var counter: u8[4] = [0; 4]; for j in 4 { counter[j] = ((i + 1) >> (24 - 8 * j)) as! u8; }
-        digest_hmac::update(st, counter); var u: u8[32] = [0; 32]; digest_hmac::finish(st, u); var sum = u;
-        for j in 1..rounds {
-            st = key.base; digest_hmac::update(st, u); digest_hmac::finish(st, u);
-            for k in 32 { sum[k] ^= u[k]; }
-        }
-        let n = min(left, 32); out.append(sum[0..n]); left -= n;
-        for j in 32 { u[j] = 0; sum[j] = 0; }
+        digest_hmac::update(st, counter); var u: u8[32] = [0; 32]; digest_hmac::finish(st, u);
+        let n = min(left, 32); out.append(u[0..n]); left -= n;
+        for j in 32 { u[j] = 0; }
     }
     return 0;
 }

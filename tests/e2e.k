@@ -9,5 +9,7 @@ fn main() {
     assert(crypto_scrypt::derive_key("", "", 4611686018427387904, 8, 1, 64, budget, out) == 2 && out.len == 1);
     assert(crypto_scrypt::derive_checked("", "", 16, 1, 1, want, budget, out) == 0 && out[1..] == want);
     var again = str(""); assert(crypto_scrypt::derive_key("password", "NaCl", 1024, 8, 2, 64, crypto_scrypt::Limits { bytes: 2097152, calls: 70000 }, again) == 0 && again[..] == "\x6d\x1a\x16\xd3\x4e\x55\x43\xff\xa9\xf6\x32\x2d\xe7\xfc\x17\xa0\xe1\xa4\x1b\x56\xe9\xb1\xd2\xa7\x48\x03\xb0\x67\xd2\x4e\x5f\x66\x96\xb6\x05\x30\x00\x9e\xdb\x8d\xd0\xd1\x2c\xa5\xc6\x0a\x38\x3d\x86\x3f\xf0\x24\x43\x7a\x89\xfb\xf2\x3f\x1b\x4c\x70\x69\xba\xcd");
+    var pw65: u8[65] = [65; 65]; var salt60: u8[60] = [66; 60]; var salt56: u8[56] = [67; 56]; var o2 = str("");
+    assert(crypto_scrypt::derive_key(pw65[..], salt60[..], 16, 1, 1, 32, budget, o2) == 0 && crypto_scrypt::derive_key(pw65[..], salt56[..], 16, 1, 1, 32, budget, o2) == 0);
     print("E2E OK");
 }

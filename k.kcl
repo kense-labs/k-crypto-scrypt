@@ -1,6 +1,6 @@
 package {
     name = "crypto_scrypt"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0329 K 内存密集派生 (数据格式与安全 / 密码服务)"
